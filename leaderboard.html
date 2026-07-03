@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS CTF - Tactical Leaderboard</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-cyan: #00f0ff;
+            --cyber-blue: #06b6d4;
+            --neon-magenta: #ff007f;
+            --gold-glow: #f59e0b;
+            --silver-glow: #e2e8f0;
+            --bronze-glow: #ea580c;
+            --dark-core: #020617;
+            --panel-bg: rgba(6, 11, 25, 0.75);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dark-core) !important;
+            color: #f1f5f9 !important;
+            font-family: 'Share Tech Mono', monospace;
+            padding-bottom: 100px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 🌌 Canvas لتأثير الماتريكس السيبراني */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, .rank-badge, .score-tag, th, .status-indicator {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* 📡 NAVIGATION BAR - تم إضافة صفحة الشهادات وتصحيح رابط register.html مع إبقاء خيار Leaderboard نشطاً */
+        nav {
+            background: #01040a; 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px;
+            padding: 20px 40px; 
+            border-bottom: 2px solid var(--neon-cyan); 
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.2);
+        }
+
+        nav a { 
+            color: #6b7280; 
+            font-weight: bold; 
+            font-size: 16px; 
+            text-decoration: none; 
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active { 
+            color: var(--neon-cyan) !important; 
+            text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+        }
+
+
+        .container {
+            max-width: 1250px;
+            margin: 60px auto;
+            padding: 0 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ⚡ الترويسة الرقمية الاحترافية */
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            font-weight: 900;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dashboard-header h1 span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.7), 0 0 40px rgba(0, 240, 255, 0.3);
+        }
+
+        .dashboard-header::after {
+            content: '[ GRID_MATRIX_ONLINE // SECURITY_OVERRIDE_ACTIVE ]';
+            display: block;
+            font-size: 0.85rem;
+            color: var(--neon-magenta);
+            margin-top: 12px;
+            letter-spacing: 6px;
+            text-shadow: 0 0 8px rgba(255, 0, 127, 0.4);
+        }
+
+        /* 👑 THE 3D GLOWING PODIUM (منصة تتويج الأبطال الثلاثة) */
+        .podium-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-bottom: 60px;
+            align-items: end;
+            perspective: 1000px;
+        }
+
+        .podium-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .podium-core-card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            border-radius: 20px;
+            width: 100%;
+            padding: 40px 25px 30px 25px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            position: relative;
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            transition: transform 0.1s ease, box-shadow 0.3s ease;
+        }
+
+        .hex-avatar {
+            width: 100px;
+            height: 100px;
+            background: #020617;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2rem;
+            margin-bottom: -15px;
+            z-index: 5;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transform: translateZ(30px);
+        }
+
+        /* تخصيص المركز الأول الخارق */
+        .p-first .hex-avatar {
+            width: 120px;
+            height: 120px;
+            border: 2px solid var(--gold-glow);
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
+            color: var(--gold-glow);
+            font-size: 2.8rem;
+        }
+        .p-first .podium-core-card {
+            height: 320px;
+            border: 2px solid var(--gold-glow);
+            box-shadow: 0 0 40px rgba(245, 158, 11, 0.2), inset 0 0 25px rgba(245, 158, 11, 0.05);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, var(--panel-bg) 100%);
+        }
+
+        /* تخصيص المركز الثاني */
+        .p-second .hex-avatar {
+            border: 2px solid var(--silver-glow);
+            box-shadow: 0 0 20px rgba(226, 232, 240, 0.3);
+            color: var(--silver-glow);
+        }
+        .p-second .podium-core-card {
+            height: 270px;
+            border: 1px solid var(--silver-glow);
+            box-shadow: 0 0 25px rgba(226, 232, 240, 0.05);
+        }
+
+        /* تخصيص المركز الثالث */
+        .p-third .hex-avatar {
+            border: 2px solid var(--bronze-glow);
+            box-shadow: 0 0 20px rgba(234, 88, 12, 0.3);
+            color: var(--bronze-glow);
+        }
+        .p-third .podium-core-card {
+            height: 240px;
+            border: 1px solid var(--bronze-glow);
+            box-shadow: 0 0 25px rgba(234, 88, 12, 0.05);
+        }
+
+        .crown-icon {
+            position: absolute;
+            top: -30px;
+            font-size: 2rem;
+            color: var(--gold-glow);
+            text-shadow: 0 0 15px var(--gold-glow);
+            z-index: 10;
+            transform: translateZ(40px);
+        }
+
+        .hacker-tag {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 6px;
+            transform: translateZ(20px);
+        }
+
+        .cyber-badge {
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transform: translateZ(15px);
+        }
+        .p-first .cyber-badge { background: rgba(245, 158, 11, 0.15); color: var(--gold-glow); border: 1px solid rgba(245, 158, 11, 0.4); }
+        .p-second .cyber-badge { background: rgba(226, 232, 240, 0.15); color: var(--silver-glow); border: 1px solid rgba(226, 232, 240, 0.4); }
+        .p-third .cyber-badge { background: rgba(234, 88, 12, 0.15); color: var(--bronze-glow); border: 1px solid rgba(234, 88, 12, 0.4); }
+
+        .score-tag {
+            font-size: 1.5rem;
+            font-weight: 900;
+            transform: translateZ(25px);
+        }
+        .p-first .score-tag { color: var(--gold-glow); text-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+        .p-second .score-tag { color: var(--silver-glow); }
+        .p-third .score-tag { color: var(--bronze-glow); }
+
+        /* 📊 THE ULTRABOX LIST */
+        .tactical-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 50px;
+        }
+
+        .tactical-row {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            padding: 18px 30px;
+            display: grid;
+            grid-template-columns: 80px 1fr 240px 140px;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        .tactical-row:hover {
+            transform: translateX(8px);
+            border-color: rgba(0, 240, 255, 0.3);
+            background: rgba(10, 20, 40, 0.85);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+        }
+
+        .rank-badge {
+            font-size: 1.3rem;
+            color: #4b5563;
+            font-weight: 900;
+        }
+
+        .meta-container {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .profile-hex {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #94a3b8;
+        }
+
+        .operator-name {
+            font-weight: bold;
+            font-size: 1.15rem;
+            color: #e2e8f0;
+        }
+
+        .analytics-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-right: 25px;
+        }
+
+        .analytics-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .cyber-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .cyber-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan));
+            box-shadow: 0 0 12px var(--neon-cyan);
+            border-radius: 20px;
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        .points-view {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #10b981;
+            text-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .target-team-active {
+            background: linear-gradient(90deg, rgba(0, 240, 255, 0.1) 0%, rgba(6, 11, 25, 0.85) 100%) !important;
+            border: 2px solid var(--neon-cyan) !important;
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.3), inset 0 0 20px rgba(0, 240, 255, 0.05);
+            animation: targetPulse 2s infinite alternate;
+        }
+
+        @keyframes targetPulse {
+            0% { border-color: rgba(0, 240, 255, 0.6); }
+            100% { border-color: rgba(0, 240, 255, 1); }
+        }
+
+        .target-team-active .rank-badge {
+            color: var(--neon-cyan) !important;
+            text-shadow: 0 0 12px var(--neon-cyan);
+        }
+
+        .target-team-active .profile-hex {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .target-team-active .operator-name {
+            color: #fff !important;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+        }
+
+        .target-team-active .cyber-bar-fill {
+            background: linear-gradient(90deg, var(--neon-cyan), #10b981) !important;
+            box-shadow: 0 0 18px var(--neon-cyan);
+        }
+
+        @media (max-width: 950px) {
+            .podium-grid { grid-template-columns: 1fr; gap: 50px; }
+            .podium-core-card { height: auto !important; }
+            .tactical-row { grid-template-columns: 50px 1fr 110px; padding: 15px; gap: 15px; }
+            .analytics-box { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix-canvas"></canvas>
+
+   <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="../auth/login.html">Login</a>
+        <a href="../auth/register.html">Sign Up</a>
+        <a href="profile.html">Profile</a>
+        <a href="certificates.html">Certifications</a>
+    </nav>
+    
+
+    <div class="container">
+        
+        <div class="dashboard-header">
+            <h1>NEXUS <span>COMMAND_CORE</span></h1>
+        </div>
+
+        <div class="podium-grid" id="podiumGrid">
+            <!-- filled by JS -->
+        </div>
+
+        <div class="tactical-list" id="tacticalList">
+
+            <!-- filled by JS -->
+                    
+        </div>
+
+    </div>
+
+    <script>
+        // 1. تأثير حركة رموز الماتريكس الرقمية في الخلفية
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const katakana = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789☠☣⚡🎚💻🔓';
+        const alphabet = katakana.split('');
+
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const rainDrops = [];
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00f0ff';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet[Math.floor(Math.random() * alphabet.length)];
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 30);
+
+
+        // ================= LOAD LEADERBOARD DATA FROM BACKEND =================
+        async function loadLeaderboard() {
+            try {
+                const [lbRes, statsRes] = await Promise.all([
+                    fetch("../api/get_leaderboard.php"),
+                    fetch("../api/get_stats.php")
+                ]);
+                const lbData = await lbRes.json();
+                const statsData = await statsRes.json();
+
+                if (!lbData.success) return;
+
+                const totalChallenges = statsData.success ? statsData.totalChallenges : 0;
+                const players = lbData.players || [];
+
+                renderPodium(players.slice(0, 3));
+                renderList(players.slice(3), totalChallenges, players.length > 3 ? 4 : 1);
+
+                if (players.length === 0) {
+                    document.getElementById("tacticalList").innerHTML =
+                        '<p style="text-align:center;color:#94a3b8;padding:30px;">No players yet. Be the first to register and solve a challenge!</p>';
+                }
+
+                attachPodiumHoverEffects();
+                animateProgressBars();
+            } catch (err) {
+                document.getElementById("tacticalList").innerHTML =
+                    '<p style="text-align:center;color:#ef4444;padding:30px;">Could not reach the server. Is XAMPP running?</p>';
+            }
+        }
+
+        function renderPodium(top3) {
+            const podium = document.getElementById("podiumGrid");
+            podium.innerHTML = "";
+
+            const slots = [
+                { player: top3[1], cls: "p-second", icon: "fa-user-ninja", badge: "[ RUNNER_UP ]" },
+                { player: top3[0], cls: "p-first",  icon: "fa-user-astronaut", badge: "[ GOD_MODE ]" },
+                { player: top3[2], cls: "p-third",  icon: "fa-user-secret", badge: "[ MASTER_DECRYPT ]" }
+            ];
+
+            slots.forEach(slot => {
+                const col = document.createElement("div");
+                col.className = "podium-column " + slot.cls;
+
+                if (!slot.player) {
+                    col.innerHTML = '<div class="hex-avatar"><i class="fa-solid ' + slot.icon + '"></i></div>' +
+                        '<div class="podium-core-card"><div class="hacker-tag">—</div>' +
+                        '<div class="cyber-badge">[ EMPTY_SLOT ]</div><div class="score-tag">0 PTS</div></div>';
+                    podium.appendChild(col);
+                    return;
+                }
+
+                const crown = slot.cls === "p-first" ? '<div class="crown-icon"><i class="fa-solid fa-crown"></i></div>' : "";
+                col.innerHTML = crown +
+                    '<div class="hex-avatar"><i class="fa-solid ' + slot.icon + '"></i></div>' +
+                    '<div class="podium-core-card">' +
+                        '<div class="hacker-tag"></div>' +
+                        '<div class="cyber-badge">' + slot.badge + '</div>' +
+                        '<div class="score-tag"></div>' +
+                        '<div style="color:#64748b;font-size:0.85rem;margin-top:12px;" class="solved-line"></div>' +
+                    '</div>';
+
+                col.querySelector(".hacker-tag").textContent = slot.player.username;
+                col.querySelector(".score-tag").textContent = Number(slot.player.score).toLocaleString() + " PTS";
+                col.querySelector(".solved-line").textContent = slot.player.solved_count + " Solved";
+
+                podium.appendChild(col);
+            });
+        }
+
+        function renderList(rest, totalChallenges, startRank) {
+            const list = document.getElementById("tacticalList");
+            list.innerHTML = "";
+
+            rest.forEach((player, i) => {
+                const rank = startRank + i;
+                const progress = totalChallenges > 0
+                    ? Math.round((player.solved_count / totalChallenges) * 100)
+                    : 0;
+
+                const row = document.createElement("div");
+                row.className = "tactical-row";
+                row.setAttribute("data-progress", progress || 0.001);
+                row.innerHTML =
+                    '<div class="rank-badge">#' + String(rank).padStart(2, "0") + '</div>' +
+                    '<div class="meta-container">' +
+                        '<div class="profile-hex"><i class="fa-solid fa-user-shield"></i></div>' +
+                        '<div class="operator-name"></div>' +
+                    '</div>' +
+                    '<div class="analytics-box">' +
+                        '<div class="analytics-label"><span>System Progress</span><span class="pct-text">0%</span></div>' +
+                        '<div class="cyber-bar-bg"><div class="cyber-bar-fill"></div></div>' +
+                    '</div>' +
+                    '<div class="points-view"></div>';
+
+                row.querySelector(".operator-name").textContent = player.username;
+                row.querySelector(".points-view").textContent = Number(player.score).toLocaleString() + " PTS";
+
+                list.appendChild(row);
+            });
+        }
+
+        function attachPodiumHoverEffects() {
+            const cards = document.querySelectorAll(".podium-core-card");
+            cards.forEach(card => {
+                card.addEventListener("mousemove", (e) => {
+                    const cardRect = card.getBoundingClientRect();
+                    const cardX = cardRect.left + cardRect.width / 2;
+                    const cardY = cardRect.top + cardRect.height / 2;
+                    const mouseX = e.clientX - cardX;
+                    const mouseY = e.clientY - cardY;
+
+                    const rotateX = -(mouseY / cardRect.height) * 20;
+                    const rotateY = (mouseX / cardRect.width) * 20;
+
+                    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+
+                card.addEventListener("mouseleave", () => {
+                    card.style.transform = "rotateX(0deg) rotateY(0deg)";
+                });
+            });
+        }
+
+        function animateProgressBars() {
+            const rows = document.querySelectorAll(".tactical-row");
+
+            rows.forEach(row => {
+                const targetProgress = parseFloat(row.getAttribute("data-progress")) || 0;
+                const barFill = row.querySelector(".cyber-bar-fill");
+                const pctText = row.querySelector(".pct-text");
+
+                setTimeout(() => {
+                    if (barFill) barFill.style.width = targetProgress + "%";
+                }, 200);
+
+                let currentPct = 0;
+                const duration = 1000;
+                const steps = Math.max(Math.round(targetProgress), 1);
+                const stepTime = Math.abs(Math.floor(duration / steps));
+
+                const timer = setInterval(() => {
+                    if (currentPct >= targetProgress) {
+                        clearInterval(timer);
+                        if (pctText) pctText.innerText = Math.round(targetProgress) + "%";
+                    } else {
+                        currentPct++;
+                        if (pctText) pctText.innerText = currentPct + "%";
+                    }
+                }, stepTime);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", loadLeaderboard);
+    </script>
+</body>
+</html>

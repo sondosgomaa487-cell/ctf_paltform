@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS CTF - Lab Environment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            font-family: 'Share Tech Mono', monospace;
+            padding: 40px;
+            background-image: radial-gradient(circle at 50% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 60%);
+        }
+        .lab-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #06b6d4;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+        h1 { font-family: 'Orbitron', sans-serif; color: #00f0ff; }
+        .btn-action {
+            background: transparent;
+            border: 1px solid #10b981;
+            color: #10b981;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn-action:hover {
+            background: #10b981;
+            color: #000;
+            box-shadow: 0 0 15px #10b981;
+        }
+        .flag-section {
+            margin-top: 30px;
+            border-top: 1px dashed #334155;
+            padding-top: 20px;
+        }
+        .input-flag {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #334155;
+            color: #fff;
+            padding: 10px;
+            width: 70%;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lab-container">
+        <h1 id="lab-title">Loading Lab...</h1>
+        <p id="lab-description">Connecting to tactical database...</p>
+        
+        <button class="btn-action" id="btn-start" onclick="startDockerContainer()">
+            <i class="fa-solid fa-play"></i> Spawn Instance (Start Lab)
+        </button>
+
+        <div id="lab-url-container" style="margin-top: 15px; display: none;">
+            <p>Target URL: <a id="lab-url" href="#" target="_blank" style="color: #00f0ff;"></a></p>
+        </div>
+
+        <div class="flag-section">
+            <h3>SUBMIT FLAG</h3>
+            <input type="text" id="flag-input" class="input-flag" placeholder="NEXUS{flag_here}">
+            <button class="btn-action" style="border-color: #00f0ff; color: #00f0ff;" onclick="submitFlag()">Submit</button>
+            <p id="status-msg" style="margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <script>
+        // 1. قراءة الـ ID بتاع التحدي من الرابط
+        const urlParams = new URLSearchParams(window.location.search);
+        const challengeId = urlParams.get('id');
+
+        // محاكاة لجلب البيانات (في الحقيقي هتعمل fetch للباك إند)
+        document.getElementById('lab-title').innerText = `Challenge ID: ${challengeId}`;
+        document.getElementById('lab-description').innerText = `هنا يظهر وصف الثغرة والمطلوب من الهكر لتنفيذ الهجوم واستخراج الفلاج الخاص بـ ${challengeId}`;
+
+        // 2. أمر الباك إند عشان يشغل كونتينر الدوكر
+        function startDockerContainer() {
+            document.getElementById('btn-start').innerText = "⚡ Spawning Container...";
+            
+            // هنا الباك إند بيكلم الدوكر ويجيب البورت
+            // هنعمل محاكاة كأن الباك إند رد علينا بعد ثانيتين بالبورت:
+            setTimeout(() => {
+                document.getElementById('lab-url-container').style.display = "block";
+                document.getElementById('lab-url').innerText = `http://192.168.1.50:8081`; // اللينك المعزول للثغرة
+                document.getElementById('lab-url').href = `http://192.168.1.50:8081`;
+                document.getElementById('btn-start').innerText = "🟢 Container Active";
+            }, 1500);
+        }
+
+        // 3. إرسال الفلاج للباك إند للتحقق منه
+        function submitFlag() {
+            let userInput = document.getElementById('flag-input').value;
+            let msg = document.getElementById('status-msg');
+
+            // في الباك إند الحقيقي هتبعت POST request
+            if(userInput === "NEXUS{xss_level1_cleared}") {
+                msg.style.color = "#10b981";
+                msg.innerText = ">> ACCESS GRANTED! +100 Points added to your profile.";
+            } else {
+                msg.style.color = "#ef4444";
+                msg.innerText = ">> INVALID FLAG. Target defense sustained.";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS CTF - Home</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+
+    
+    <style>
+        :root {
+            --cyber-bg: #020617;
+            --neon-cyan: #06b6d4;
+            --neon-green: #10b981;
+            --neon-purple: #8b5cf6;
+            --neon-amber: #f59e0b;
+            --text-muted: #94a3b8;
+        }
+
+
+
+
+        body {
+            background-color: var(--cyber-bg);
+            color: #f8fafc;
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 20%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+
+        nav {
+            background: #01040a; 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px;
+            padding: 20px 40px; 
+            border-bottom: 2px solid var(--neon-cyan); 
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.2);
+        }
+
+        nav a { 
+            color: #6b7280; 
+            font-weight: bold; 
+            font-size: 16px; 
+            text-decoration: none; 
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active { 
+            color: var(--neon-cyan) !important; 
+            text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+        }
+
+        .hero-section {
+            padding: 60px 0;
+            display: flex;
+            align-items: center;
+            min-height: 75vh;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-title span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+        
+        
+        .cyber-btn {
+            font-family: 'Orbitron', sans-serif;
+            padding: 12px 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary-cyber {
+            background: var(--neon-cyan);
+            color: #000;
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+        }
+        .btn-primary-cyber:hover {
+            background: transparent;
+            color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.6);
+        }
+        .btn-secondary-cyber {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-left: 15px;
+        }
+        .btn-secondary-cyber:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .mockup-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .mockup-img {
+            max-width: 110%;
+            height: auto;
+            filter: drop-shadow(0 0 35px rgba(6, 182, 212, 0.25));
+            animation: floatAnimation 4s ease-in-out infinite;
+        }
+        @keyframes floatAnimation {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .dash-widget {
+            background: rgba(11, 21, 40, 0.8);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+        }
+        .widget-title {
+            font-size: 0.9rem;
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .widget-body {
+            flex: 1;
+            overflow-y: auto;
+            font-size: 0.9rem;
+        }
+        
+        .widget-body::-webkit-scrollbar { width: 4px; }
+        .widget-body::-webkit-scrollbar-thumb { background: rgba(6, 182, 212, 0.3); border-radius: 4px; }
+
+        .log-row, .leader-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+        .time-tag { color: var(--neon-green); margin-right: 8px; }
+        .score-tag { color: var(--neon-cyan); font-weight: bold; }
+
+        .progress-cyber {
+            background: rgba(255,255,255,0.05);
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .progress-bar-inner {
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            height: 100%;
+            width: 65%;
+        }
+
+        .achievement-badge {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .achievement-badge:hover {
+            border-color: var(--neon-amber);
+            background: rgba(245, 158, 11, 0.05);
+        }
+        .badge-icon {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .section-headline {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="../auth/login.html">Login</a>
+        <a href="../auth/register.html">Sign Up</a>
+        <a href="profile.html">Profile</a>
+        <a href="certificates.html">Certifications</a>
+    </nav>
+    
+    <div class="container-fluid px-5">
+        
+        <section class="hero-section row">
+            <div class="col-xl-6 col-lg-7">
+                <h1 class="hero-title">Welcome to <br><span>red forces CTF</span></h1>
+                <p class="hero-desc">
+                    The ultimate cybersecurity challenge platform. Hack real-world systems, solve intense challenges, and become an elite ethical hacker.
+                </p>
+                <div class="mb-5">
+                    <a href="challenges.html" class="cyber-btn btn-primary-cyber"><i class="fa-solid fa-shuttle-space me-2"></i>Start The Challenge</a>
+                    <a href="register.html" class="cyber-btn btn-secondary-cyber">Explore More</a>
+                </div>
+            </div>
+            
+            <div class="col-xl-6 col-lg-5 d-none d-lg-flex mockup-wrapper">
+                <img src="https://www.kechpresse.com/wp-content/uploads/2022/11/%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A%D8%A9.webp" alt="Nexus Dashboard" class="mockup-img img-fluid rounded-3 border border-secondary shadow-lg">
+            </div>
+        </section>
+
+        <section class="row g-4 my-5">
+            <div class="col-xl-4 col-md-6">
+                <div class="dash-widget">
+                    <div class="widget-title">
+                        <span><i class="fa-solid fa-satellite-dish text-danger me-2"></i>LIVE ACTIVITY</span>
+                        <span class="badge bg-danger text-dark font-monospace fw-bold px-2">LIVE</span>
+                    </div>
+                    <div class="widget-body">
+                        <div class="log-row"><span class="font-monospace"><span class="time-tag">[18:20]</span> User Donia solved SQL Injection</span></div>
+                        <div class="log-row"><span class="font-monospace"><span class="time-tag">[18:37]</span> User Sany unlocked a Hint</span></div>
+                        <div class="log-row"><span class="font-monospace"><span class="time-tag">[18:41]</span> User Ali solved AES Challenge</span></div>
+                        <div class="log-row"><span class="font-monospace"><span class="time-tag">[18:43]</span> User Red earned 300 points</span></div>
+                        <div class="log-row"><span class="font-monospace"><span class="time-tag">[18:44]</span> User Lina solved Forensics Case</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6">
+                <div class="dash-widget">
+                    <div class="widget-title">
+                        <span><i class="fa-solid fa-trophy text-warning me-2"></i>TOP PLAYERS</span>
+                        <a href="leaderboard.html" style="color: var(--neon-cyan); font-size: 0.8rem; text-decoration: none;">VIEW ALL -></a>
+                    </div>
+                    <div class="widget-body">
+                        <div class="leader-row"><span>1.Moemen </span><span class="score-tag">1450 PTS</span></div>
+                        <div class="leader-row"><span>2.Shams</span><span class="score-tag">1450 PTS</span></div>
+                        <div class="leader-row"><span>3.Eman </span><span class="score-tag">1450 PTS</span></div>
+                        <div class="leader-row"><span>4.Sondos </span><span class="score-tag">1450 PTS</span></div>
+                        <div class="leader-row"><span>5.Basant </span><span class="score-tag">1450 PTS</span></div>
+                        <div class="leader-row"><span>6.Alaa </span><span class="score-tag">1450 PTS</span></div>
+                        <div class="leader-row"><span>7.Asmaa</span><span class="score-tag">1450 PTS</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-12">
+                <div class="dash-widget">
+                    <div class="widget-title">
+                        <span><i class="fa-solid fa-user-gear text-purple me-2"></i>YOUR PROGRESS</span>
+                    </div>
+                    <div class="widget-body d-flex flex-column justify-content-around py-3">
+                        <div>
+                            <div class="d-flex justify-content-between font-monospace">
+                                <span>OVERALL PROGRESS</span>
+                                <span style="color: var(--neon-cyan);">65%</span>
+                            </div>
+                            <div class="progress-cyber"><div class="progress-bar-inner"></div></div>
+                        </div>
+                        <div class="row text-center mt-4 g-2">
+                            <div class="col-4">
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">SOLVED</div>
+                                <div class="fw-bold fs-5 text-success">18 / 50</div>
+                            </div>
+                            <div class="col-4">
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">POINTS</div>
+                                <div class="fw-bold fs-5 text-warning">2,450</div>
+                            </div>
+                            <div class="col-4">
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">HINTS USED</div>
+                                <div class="fw-bold fs-5 text-danger">6</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center">
+            <h2 class="section-headline"> RECENT ACHIEVEMENTS</h2>
+        </div>
+
+        <div class="row g-3 mb-5">
+            <div class="col-md-3 col-6">
+                <div class="achievement-badge">
+                    <div class="badge-icon text-success"><i class="fa-solid fa-skull-crossbones"></i></div>
+                    <div class="fw-bold" style="font-size:0.9rem;">FIRST BLOOD</div>
+                    <div style="font-size: 0.75rem; color:var(--text-muted);">Solve your first challenge</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="achievement-badge">
+                    <div class="badge-icon text-info"><i class="fa-solid fa-globe"></i></div>
+                    <div class="fw-bold" style="font-size:0.9rem;">WEB MASTER</div>
+                    <div style="font-size: 0.75rem; color:var(--text-muted);">Solve 10 web challenges</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="achievement-badge">
+                    <div class="badge-icon text-warning"><i class="fa-solid fa-star"></i></div>
+                    <div class="fw-bold" style="font-size:0.9rem;">FIVE SOLVED</div>
+                    <div style="font-size: 0.75rem; color:var(--text-muted);">Solve 5 challenges row</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="achievement-badge">
+                    <div class="badge-icon text-danger"><i class="fa-solid fa-shield-virus"></i></div>
+                    <div class="fw-bold" style="font-size:0.9rem;">ELITE HACKER</div>
+                    <div style="font-size: 0.75rem; color:var(--text-muted);">Solve 25 challenges</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

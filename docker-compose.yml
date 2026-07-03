@@ -1,0 +1,143 @@
+services:
+
+  aes:
+    build: "./Labs/Crypto Vulnerabilities/AES Leak Matrix vulnerability"
+    container_name: aes-container
+    ports:
+      - "5001:5000"
+    restart: unless-stopped
+
+  caesar:
+    build: "./Labs/Crypto Vulnerabilities/Caesar Node vulnerability"
+    container_name: caesar-container
+    ports:
+      - "5002:5000"
+    restart: unless-stopped
+
+  hash:
+    build: "./Labs/Crypto Vulnerabilities/Hash Collision Force vulnerability"
+    container_name: hash-container
+    ports:
+      - "5003:5000"
+    restart: unless-stopped
+
+  rsa:
+    build: "./Labs/Crypto Vulnerabilities/RSA Prime Defect vulnerability"
+    container_name: rsa-container
+    ports:
+      - "5004:5000"
+    restart: unless-stopped
+
+  vigenere:
+    build: "./Labs/Crypto Vulnerabilities/Vigenere Cipher vulnerability"
+    container_name: vigenere-container
+    ports:
+      - "5005:5000"
+    restart: unless-stopped
+
+  exif:
+    build: "./Labs/Forensic Vulnerabilities/EXIF Core Data vulnerability"
+    container_name: exif-container
+    ports:
+      - "5006:5000"
+    restart: unless-stopped
+
+  hidden-payload:
+    build: "./Labs/Forensic Vulnerabilities/Hidden Payload vulnerability"
+    container_name: hidden-payload-container
+    ports:
+      - "5007:5000"
+    restart: unless-stopped
+
+  log-cleaner:
+    build: "./Labs/Forensic Vulnerabilities/Log Cleaner Trace vulnerability"
+    container_name: log-cleaner-container
+    ports:
+      - "5008:5000"
+    restart: unless-stopped
+
+  magic-bytes:
+    build: "./Labs/Forensic Vulnerabilities/Magic Bytes Repair vulnerability"
+    container_name: magic-bytes-container
+    ports:
+      - "5009:5000"
+    restart: unless-stopped
+
+  ram-core:
+    build: "./Labs/Forensic Vulnerabilities/RAM Core Dump vulnerability"
+    container_name: ram-core-container
+    ports:
+      - "5010:5000"
+    restart: unless-stopped
+
+  dns:
+    build: "./Labs/Network Vulnerabilties/DNS Poison Matrix vulnerability"
+    container_name: dns-container
+    ports:
+      - "5011:5000"
+    restart: unless-stopped
+
+  ftp:
+    build: "./Labs/Network Vulnerabilties/FTP Cleartext Hunt vulnerability"
+    container_name: ftp-container
+    ports:
+      - "5012:5000"
+    restart: unless-stopped
+
+  pcap:
+    build: "./Labs/Network Vulnerabilties/PCAP Stream Leak vulnerability"
+    container_name: pcap-container
+    ports:
+      - "5013:5000"
+    restart: unless-stopped
+
+  port-recon:
+    build: "./Labs/Network Vulnerabilties/Port Recon 01 vulnerability"
+    container_name: port-recon-container
+    ports:
+      - "5014:8337"
+      - "5022:22"
+      - "5080:80"
+    restart: unless-stopped
+
+  ssh:
+    build: "./Labs/Network Vulnerabilties/SSH Brute Force Infiltration vulnerability"
+    container_name: ssh-container
+    ports:
+      - "5015:5000"
+    restart: unless-stopped
+
+  path-traversal:
+    build: "./Labs/Web Vulnerabilities/Path Traversal vulnerability"
+    container_name: path-traversal-container
+    ports:
+      - "5016:5000"
+    restart: unless-stopped
+
+  cookie-edit:
+    build: "./Labs/Web Vulnerabilities/Cookie Edit vulnerability"
+    container_name: cookie-edit-container
+    ports:
+      - "5017:5000"
+    restart: unless-stopped
+
+  command-injection:
+    build: "./Labs/Web Vulnerabilities/Command Injection vulnerability"
+    container_name: command-injection-container
+    ports:
+      - "5018:5000"
+    restart: unless-stopped
+
+  sqli:
+    build: "./Labs/Web Vulnerabilities/SQLi Entry vulnerability"
+    container_name: sqli-container
+    ports:
+      - "5019:5000"
+    restart: unless-stopped
+
+  xss:
+    build: "./Labs/Web Vulnerabilities/Xss vulnerability"
+    container_name: xss-container
+    ports:
+      - "5020:5000"
+    restart: unless-stopped

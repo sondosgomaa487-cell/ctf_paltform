@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS CTF - Profile</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #020617 !important; /* نفس الخلفية الثابتة */
+            color: #f8fafc !important;
+            font-family: 'Share Tech Mono', monospace;
+            padding-bottom: 60px;
+            background-image: radial-gradient(circle at 50% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 60%) !important;
+        }
+
+        h1, h2, h3, h4, .stat-num, .rank-tag {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* 📡 NAVIGATION BAR */
+        nav {
+            background: #01040a; 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px;
+            padding: 20px 40px; 
+            border-bottom: 2px solid var(--neon-cyan); 
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.2);
+        }
+
+        nav a { 
+            color: #6b7280; 
+            font-weight: bold; 
+            font-size: 16px; 
+            text-decoration: none; 
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active { 
+            color: var(--neon-cyan) !important; 
+            text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+        }
+
+
+
+        /* 🏆 MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* 👥 PROFILE LAYOUT */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 🃏 LEFT CARD: USER INFO */
+        .user-card {
+            background: rgba(15, 23, 42, 0.7) !important;
+            border: 1px solid rgba(6, 182, 212, 0.2) !important;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            height: fit-content;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .avatar-zone {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 25px auto;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid #06b6d4;
+            padding: 5px;
+            background: #020617;
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+
+        .rank-tag {
+            background: #06b6d4;
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .user-card h2 {
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .user-card .team-name {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .meta-info-list {
+            text-align: left;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+        }
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .meta-item i {
+            color: #06b6d4;
+            width: 20px;
+        }
+
+        /* 📊 RIGHT PANEL: STATS & SKILLS */
+        .stats-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* ⚡ CAPSULES GRID */
+        .capsules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-capsule {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .capsule-icon {
+            font-size: 2rem;
+            color: #06b6d4;
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+        }
+
+        .stat-num {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        /* 🎛️ SKILLS & BADGES BOX */
+        .dashboard-box {
+            background: rgba(15, 23, 42, 0.7) !important;
+            border: 1px solid rgba(6, 182, 212, 0.15) !important;
+            border-radius: 14px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .box-title {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding-bottom: 12px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .box-title i {
+            color: #06b6d4;
+        }
+
+        /* 📈 PROGRESS BARS */
+        .skill-row {
+            margin-bottom: 20px;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+
+        .progress-line {
+            background: rgba(255,255,255,0.05);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-inner {
+            height: 100%;
+            background: linear-gradient(90deg, #06b6d4, #10b981);
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+        }
+
+        /* 🏅 BADGES GRID */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .badge-item {
+            background: rgba(2, 6, 23, 0.5);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 10px;
+            padding: 20px 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .badge-item:hover {
+            border-color: #06b6d4;
+            transform: translateY(-3px);
+        }
+
+        .badge-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+   <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="challenges.html">Challenges</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="../auth/login.html">Login</a>
+        <a href="../auth/register.html">Sign Up</a>
+        <a href="profile.html">Profile</a>
+        <a href="certificates.html">Certifications</a>
+    </nav>
+
+    <div class="container">
+        <div class="profile-layout">
+            
+            <div class="user-card">
+                <div class="avatar-zone">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaArppogq_MHsD9H0wbi-3mAXIYpq3odyTcg&s" alt="Agent Avatar" class="avatar-img">
+                </div>
+                <span class="rank-tag"><i class="fa-solid fa-user-ninja me-1"></i> Elite Agent</span>
+                <h2 id="profileUsername">Loading...</h2>
+                
+                <div class="meta-info-list">
+                    <div class="meta-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span id="profileEmail">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-panel">
+
+                <div id="profileMessage" style="display:none; background: rgba(239,68,68,0.1); border:1px solid #ef4444; color:#ef4444; padding:20px; border-radius:10px; text-align:center;"></div>
+
+                <div class="capsules-grid">
+                    <div class="stat-capsule">
+                        <i class="fa-solid fa-award capsule-icon" style="color: #f59e0b;"></i>
+                        <div>
+                            <div class="stat-num" id="profileScore">—</div>
+                            <div class="stat-label">Total Score</div>
+                        </div>
+                    </div>
+                    <div class="stat-capsule">
+                        <i class="fa-solid fa-circle-check capsule-icon" style="color: #10b981;"></i>
+                        <div>
+                            <div class="stat-num" id="profileSolves">— / —</div>
+                            <div class="stat-label">Solves</div>
+                        </div>
+                    </div>
+                    <div class="stat-capsule">
+                        <i class="fa-solid fa-trophy capsule-icon" style="color: #06b6d4;"></i>
+                        <div>
+                            <div class="stat-num" id="profileRank">#—</div>
+                            <div class="stat-label">Rank</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-box">
+                    <div class="box-title"><i class="fa-solid fa-chart-line"></i> Category Mastery</div>
+                    
+                    <div class="skill-row">
+                        <div class="skill-info"><span>Web Security (SQLi, XSS)</span><span>85%</span></div>
+                        <div class="progress-line"><div class="progress-inner" style="width: 85%;"></div></div>
+                    </div>
+
+                    <div class="skill-row">
+                        <div class="skill-info"><span>Network Security & Scanning</span><span>70%</span></div>
+                        <div class="progress-line"><div class="progress-inner" style="width: 70%; background: linear-gradient(90deg, #06b6d4, #8b5cf6);"></div></div>
+                    </div>
+
+                    <div class="skill-row">
+                        <div class="skill-info"><span>Cryptography (AES, RSA)</span><span>55%</span></div>
+                        <div class="progress-line"><div class="progress-inner" style="width: 55%; background: linear-gradient(90deg, #06b6d4, #f59e0b);"></div></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-box">
+                    <div class="box-title"><i class="fa-solid fa-ribbon"></i> Unlocked Badges</div>
+                    <div class="badges-grid">
+                        
+                        <div class="badge-item">
+                            <div class="badge-icon" style="color: #ef4444;"><i class="fa-solid fa-fire"></i></div>
+                            <div style="font-size: 0.85rem; font-weight: bold;">FIRST BLOOD</div>
+                        </div>
+                        <div class="badge-item">
+                            <div class="badge-icon" style="color: #06b6d4;"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div style="font-size: 0.85rem; font-weight: bold;">WEB MASTER</div>
+                        </div>
+
+                        <div class="badge-item">
+                            <div class="badge-icon" style="color: #10b981;"><i class="fa-solid fa-terminal"></i></div>
+                            <div style="font-size: 0.85rem; font-weight: bold;">ROOT ACCESS</div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        async function loadProfile() {
+            try {
+                const res = await fetch("../api/get_profile.php");
+                const data = await res.json();
+
+                if (!data.success) {
+                    document.getElementById("profileUsername").textContent = "Not logged in";
+                    document.getElementById("profileEmail").textContent = "—";
+                    const msg = document.getElementById("profileMessage");
+                    msg.style.display = "block";
+                    msg.innerHTML = 'You need to <a href="login.html" style="color:#ef4444;text-decoration:underline;">log in</a> to view your profile.';
+                    return;
+                }
+
+                document.getElementById("profileUsername").textContent = data.username;
+                document.getElementById("profileEmail").textContent = data.email;
+                document.getElementById("profileScore").textContent = Number(data.score).toLocaleString();
+                document.getElementById("profileSolves").textContent = data.solved + " / " + data.total;
+                document.getElementById("profileRank").textContent = "#" + data.rank;
+            } catch (err) {
+                document.getElementById("profileUsername").textContent = "Error";
+                const msg = document.getElementById("profileMessage");
+                msg.style.display = "block";
+                msg.textContent = "Could not reach the server. Is XAMPP running?";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadProfile);
+    </script>
+
+</body>
+</html>

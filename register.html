@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS CTF - Sign Up</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        /* تصنيفات مستقلة تماماً لمنع أي تداخل ألوان */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #020617 !important; /* الخلفية المظلمة الفخمة للمنصة */
+            color: #f8fafc !important;
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 50% 30%, rgba(6, 182, 212, 0.15) 0%, transparent 60%) !important;
+        }
+
+        h1, h2, h3, .btn-submit {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* 📡 NAVIGATION BAR */
+        nav {
+            background: #01040a !important; 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px;
+            padding: 20px 40px; 
+            border-bottom: 2px solid #06b6d4 !important; 
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.2);
+            width: 100%;
+        }
+        nav a { 
+            color: #6b7280 !important; 
+            font-weight: bold; 
+            font-size: 16px; 
+            text-decoration: none; 
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            transition: 0.3s;
+        }
+        nav a:hover, nav a.active { 
+            color: #06b6d4 !important; 
+            text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+        }
+
+        /* 🔐 SIGNUP CONTAINER */
+        .signup-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .signup-card {
+            background: rgba(15, 23, 42, 0.75) !important; /* جلاس كارد شفاف */
+            border: 1px solid rgba(6, 182, 212, 0.2) !important;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 30px rgba(6, 182, 212, 0.05);
+            transition: 0.3s ease-in-out;
+        }
+
+        .signup-card:hover {
+            border-color: #06b6d4 !important;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 30px rgba(6, 182, 212, 0.15);
+        }
+
+        .card-header-zone {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-header-zone h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .card-header-zone h2 span {
+            color: #06b6d4;
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+        }
+
+        .card-header-zone p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        /* 📝 INPUT GROUPS */
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group-custom i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px 12px 45px; /* مسافة للأيقونة على الشمال */
+            background: #020617 !important;
+            border: 1px solid rgba(6, 182, 212, 0.2) !important;
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: #06b6d4 !important;
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.25);
+        }
+
+        .input-field:focus + i {
+            color: #06b6d4 !important;
+        }
+
+        /* 🔘 BUTTONS & LINKS */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: #06b6d4 !important;
+            color: #000000 !important;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.2s;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #22d3ee !important;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .card-footer-links {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .card-footer-links a {
+            color: #06b6d4;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .card-footer-links a:hover {
+            color: #22d3ee;
+            text-decoration: underline;
+        }
+
+        /* رسالة التنبيه وحالة التحميل */
+        .status-msg {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="../front_end/index.html">Home</a>
+        <a href="../front_end/challenges.html">Challenges</a>
+        <a href="../front_end/leaderboard.html">Leaderboard</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="active">Sign Up</a>
+        <a href="../front_end/profile.html">Profile</a>
+        <a href="../front_end/certificates.html">Certifications</a>
+    </nav>
+
+    <div class="signup-wrapper">
+        <div class="signup-card">
+            
+            <div class="card-header-zone">
+                <h2><span>>_</span> CREATE_IDENTITY</h2>
+                <p>Register new agent keys into the database</p>
+            </div>
+
+            <form onsubmit="handleSignup(event)">
+                
+                <div class="input-group-custom">
+                    <input type="text" id="reg-user" class="input-field" placeholder="Choose Hacker Handle (Username)" required>
+                    <i class="fa-solid fa-terminal"></i>
+                </div>
+
+                <div class="input-group-custom">
+                    <input type="email" id="reg-email" class="input-field" placeholder="Enter Agent Email Address" required>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+
+                <div class="input-group-custom">
+                    <input type="password" id="reg-pass" class="input-field" placeholder="Generate Main Password" required>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <div class="input-group-custom">
+                    <input type="password" id="reg-confirm" class="input-field" placeholder="Confirm Main Password" required>
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <button type="submit" class="btn-submit">Register Agent</button>
+                
+                <div id="status-msg" class="status-msg"></div>
+            </form>
+
+            <div class="card-footer-links">
+                Already registered? <a href="login.html">Login to Session</a>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        async function handleSignup(event) {
+            event.preventDefault();
+            
+            let user = document.getElementById('reg-user').value.trim();
+            let email = document.getElementById('reg-email').value.trim();
+            let pass = document.getElementById('reg-pass').value;
+            let confirm = document.getElementById('reg-confirm').value;
+            let msg = document.getElementById('status-msg');
+         fetch('signup.php');
+             
+            // Check passwords match
+            if (pass !== confirm) {
+                msg.style.color = "#ef4444";
+                msg.innerText = ">> ERROR: Passwords do not match!";
+                return;
+            }
+
+            // Show loading
+            msg.style.color = "#06b6d4";
+            msg.innerText = ">> GENERATING ENCRYPTION KEYS...";
+
+            try {
+                const formData = new FormData();
+                formData.append('username', user);
+                formData.append('email', email);
+                formData.append('password', pass);
+
+                const response = await fetch('signup.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    msg.style.color = "#10b981";
+                    msg.innerText = ">> SUCCESS! IDENTITY CREATED. GO TO LOGIN...";
+                    setTimeout(() => {
+                        window.location.href = "login.html";
+                    }, 1500);
+                } else {
+                    msg.style.color = "#ef4444";
+                    msg.innerText = ">> ERROR: " + result.message;
+                }
+            } catch (err) {
+                msg.style.color = "#ef4444";
+                msg.innerText = ">> CONNECTION ERROR: Could not reach server.";
+            }
+        }
+    </script>
+
+</body>
+</html>
